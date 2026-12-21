@@ -35,7 +35,7 @@ const Features = () => {
         },
     ]
     return (
-        <section className=''>
+        <section data-aos="fade-up" className=''>
             <Container>
                 <div className="grid grid-cols-1 gap-4 rounded border border-gray_100 px-4 py-5 sm:grid-cols-2 lg:grid-cols-4 lg:py-8">
                     {data.map((item)=>(

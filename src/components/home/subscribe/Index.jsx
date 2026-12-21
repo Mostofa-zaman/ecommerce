@@ -14,7 +14,7 @@ const Subscribe = () => {
   ];
 
   return (
-    <div className="py-[72px] bg-secondary_700">
+    <div data-aos="fade-up" className="py-[72px] bg-secondary_700">
       <Container>
         <div className="flex flex-col items-center">
           <h1 className="text-center text-gray_00 heading1">

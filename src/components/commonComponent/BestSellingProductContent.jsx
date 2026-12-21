@@ -19,6 +19,8 @@ export const BestSellingProductContent = ({ productlist, title }) => {
         {/* product details */}
         {productlist.map((p, index) => (
           <Link
+            data-aos="fade-up"
+            data-aos-delay={index * 50}
             to={`/product/${p.id}`}
             key={p.id || index}
             className="grid grid-cols-[30%_70%] border border-gray_100 px-3 py-2 hover:border-primary_300"

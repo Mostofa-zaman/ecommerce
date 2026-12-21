@@ -18,7 +18,7 @@ const ProductVariant = () => {
     <section className="py-10">
       <Container className="px-4">
         <div className="grid items-start gap-6 xl:grid-cols-[312px_minmax(0,1fr)]">
-          <Link to="/shop?category=laptops" aria-label="Shop computer and accessories deals" className="order-2 block overflow-hidden rounded border border-primary_100 xl:order-1">
+          <Link data-aos="fade-right" to="/shop?category=laptops" aria-label="Shop computer and accessories deals" className="order-2 block overflow-hidden rounded border border-primary_100 xl:order-1">
             <img src={imagesProvider.ProductVariant} alt="Computer and accessories, 32% discount promotion" loading="lazy" className="h-auto w-full" />
           </Link>
           <div className="order-1 min-w-0 xl:order-2">

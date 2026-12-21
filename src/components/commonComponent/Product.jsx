@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router";
 import { addToCart } from "../../features/addtocart";
@@ -15,7 +15,55 @@ const Product = ({ productInfo, isLoading, isError }) => {
   const wishlist = useSelector((state) => state.wishlistStore.items);
   const compared = useSelector((state) => state.compareStore.items);
   const [addedIds, setAddedIds] = useState([]);
+  const gridRef = useRef(null);
   const products = productInfo?.data?.products || productInfo?.products || [];
+  const animationKey = products.map((product) => product.id).join(",");
+
+  useEffect(() => {
+    if (
+      !animationKey ||
+      isLoading ||
+      isError ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    let disposed = false;
+    let context;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+      .then(([{ gsap }, { ScrollTrigger }]) => {
+        if (disposed || !gridRef.current) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+        context = gsap.context(() => {
+          gsap.fromTo(
+            ".clicon-product-card",
+            { autoAlpha: 0, y: 14 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.045,
+              ease: "power2.out",
+              clearProps: "opacity,transform,visibility",
+              scrollTrigger: {
+                trigger: gridRef.current,
+                start: "top 88%",
+                once: true,
+              },
+            },
+          );
+        }, gridRef.current);
+      })
+      .catch((error) => console.error("Unable to load product animations.", error));
+
+    return () => {
+      disposed = true;
+      context?.revert();
+    };
+  }, [animationKey, isError, isLoading]);
 
   if (isLoading) {
     return (
@@ -45,7 +93,7 @@ const Product = ({ productInfo, isLoading, isError }) => {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+    <div ref={gridRef} className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
       {products.map((product) => {
         const isWishlisted = wishlist.some((item) => item.id === product.id);
         const isCompared = compared.some((item) => item.id === product.id);
@@ -56,7 +104,7 @@ const Product = ({ productInfo, isLoading, isError }) => {
         return (
           <article
             key={product.id}
-            className="group relative flex min-w-0 flex-col border border-gray_100 bg-white p-3 transition-shadow hover:shadow-md sm:p-4"
+            className="clicon-product-card group relative flex min-w-0 flex-col border border-gray_100 bg-white p-3 transition-shadow hover:shadow-md sm:p-4"
           >
             <div className="relative">
               <Link

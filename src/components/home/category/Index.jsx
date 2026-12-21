@@ -23,7 +23,7 @@ const Category = () => {
   }
   if (error) return <ErrorPage message="We couldn’t load categories" onRefetch={refetch} />;
   return (
-    <section className="py-10">
+    <section data-aos="fade-up" className="py-10">
       <Container>
         <div className="pb-8">
           <h2 className=" heading1 justify-center flex">
