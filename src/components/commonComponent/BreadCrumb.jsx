@@ -8,38 +8,39 @@ const BreadCrumb = () => {
   return (
     <div className="bg-gray_50 py-6">
       <Container>
-        <div className="flex items-center flex-wrap gap-x-2 text-sm ">
-          {/* home link */}
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm">
           <Link
             to="/"
-            className="hover:text-primary transition-colors bg-green-500 text-white px-2 py-1 rounded-sm font-public_sans"
+            className="text-gray_600 transition-colors hover:text-primary_600"
           >
             Home
           </Link>
-          {/* dynamic path  */}
           {paths.map((name, index) => {
             const route = "/" + paths.slice(0, index + 1).join("/");
             const islast = index === paths.length - 1;
+            const label = paths[index - 1] === "product"
+              ? `Product ${name}`
+              : decodeURIComponent(name).replaceAll("-", " ");
 
             return (
               <div key={route} className="flex items-center gap-x-2">
-                <span className="text-gray-500 text-xl">/</span>
+                <span aria-hidden="true" className="text-gray_400">/</span>
                 {islast ? (
-                  <span className="bg-purple-400 text-white font-public_sans py-1 px-2 capitalize  ">
-                    {name}
+                  <span aria-current="page" className="capitalize text-gray_900">
+                    {label}
                   </span>
                 ) : (
                   <Link
                     to={route}
-                    className="bg-blue-500 text-white font-public_sans py-1 px-2 capitalize rounded-sm hover:bg-blue-600 transition-colors "
+                    className="capitalize text-gray_600 hover:text-primary_600"
                   >
-                    {name}
+                    {label}
                   </Link>
                 )}
               </div>
             );
           })}
-        </div>
+        </nav>
       </Container>
     </div>
   );

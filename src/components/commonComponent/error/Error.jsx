@@ -40,7 +40,7 @@ const ErrorPage = ({
         <div className="flex justify-center gap-3">
           {onRefetch && (
             <button
-              onClick={onRefetch}
+              onClick={() => onRefetch()}
               className="px-5 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition"
             >
               Retry

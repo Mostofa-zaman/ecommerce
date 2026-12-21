@@ -1,7 +1,6 @@
 import React from "react";
 import Container from "../../commonComponent/Container";
 import { imagesProvider } from "../../../helpers/imgProvider";
-import Button from "../../commonComponent/Button";
 import { FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router";
 //
@@ -12,13 +11,13 @@ const Header = () => {
       <Container>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-y-4">
           {/* logo */}
-          <picture className="flex justify-center sm:justify-start">
+          <Link to="/" aria-label="Clicon home" className="flex justify-center sm:justify-start">
             <img
               src={imagesProvider.logo}
-              alt="logo"
+              alt="Clicon"
               className="w-[110px] sm:w-auto"
             />
-          </picture>
+          </Link>
 
           {/* middle offer */}
           <div className="flex items-center gap-x-2 sm:gap-x-4">
@@ -32,12 +31,10 @@ const Header = () => {
           </div>
 
           {/* button */}
-          <Link to="/shop" className="w-full sm:w-auto">
-            <Button className="bg-warning_500 w-full sm:w-auto">
-              <span className="heading7 text-gray_900 flex items-center justify-center gap-x-3 text-sm sm:text-base">
-                Shop now <FaArrowRight />
-              </span>
-            </Button>
+          <Link to="/shop" className="w-full rounded bg-warning_500 px-5 py-3 text-center text-gray_900 transition-colors hover:bg-warning_400 sm:w-auto">
+            <span className="heading7 flex items-center justify-center gap-x-3 text-sm sm:text-base">
+              Shop now <FaArrowRight />
+            </span>
           </Link>
         </div>
       </Container>

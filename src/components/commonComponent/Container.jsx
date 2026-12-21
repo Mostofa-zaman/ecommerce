@@ -2,7 +2,7 @@
 import PropTypes from 'prop-types'; // ES6
 const Container = ({children , className}) => {
   return (
-    <div className={`${className} max-w-[1320px] m-auto `}>{children}</div>
+    <div className={`mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8 ${className || ""}`}>{children}</div>
   )
 }
 Container.propTypes = {

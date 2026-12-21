@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const PopularTags = () => {
+const PopularTags = ({ onSelect = () => {} }) => {
   const [activeTag, setActiveTag] = useState(null); // no tag selected initially
 
   const popularTags = [
@@ -30,7 +30,10 @@ const PopularTags = () => {
           return (
             <li key={tag.name}>
               <button
-                onClick={() => setActiveTag(tag.name)}
+                onClick={() => {
+                  setActiveTag(tag.name);
+                  onSelect(tag.name);
+                }}
                 className={`px-4 py-2 rounded-sm border text-sm transition-all duration-200
                 ${
                   isActive

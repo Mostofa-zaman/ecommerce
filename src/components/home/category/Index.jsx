@@ -5,9 +5,10 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import ErrorPage from "../../commonComponent/error/Error";
 
 const Category = () => {
-  const { isPending, islooding, error, data } = useCategory();
+  const { isPending, error, data, refetch } = useCategory();
   if (isPending) {
     return (
       <div className="">
@@ -17,7 +18,7 @@ const Category = () => {
       </div>
     );
   }
-  console.log(data?.data);
+  if (error) return <ErrorPage message="We couldn’t load categories" onRefetch={refetch} />;
   return (
     <section className="py-10">
       <Container>
@@ -31,6 +32,12 @@ const Category = () => {
           modules={[Navigation]}
           className="myswiper "
           slidesPerView={6}
+          breakpoints={{
+            320: { slidesPerView: 2, spaceBetween: 12 },
+            640: { slidesPerView: 3, spaceBetween: 16 },
+            1024: { slidesPerView: 5, spaceBetween: 20 },
+            1280: { slidesPerView: 6, spaceBetween: 24 },
+          }}
           spaceBetween={10}
           freeMode={true}
           pagination={{
@@ -38,7 +45,7 @@ const Category = () => {
           }}
         >
           {data?.data?.map((item) => (
-            <SwiperSlide key={item._id || item.id}>
+            <SwiperSlide key={item}>
               <CategoryItem item={item} />
             </SwiperSlide>
           ))}

@@ -1,10 +1,10 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Container from '../../commonComponent/Container'
 import { icons } from '../../../helpers/iconProvider'
 
 const Features = () => {
     const { FaCcPaypal, CiTrophy, MdOutlinePayment, BsHeadphones } = icons
-    const [data, setdata] = useState([
+    const data = [
         {
             id: 1,
             icon: FaCcPaypal  ,
@@ -33,15 +33,15 @@ const Features = () => {
             description: "Live contact/message",
 
         },
-    ])
+    ]
     return (
         <section className=''>
             <Container>
-                <div className="border border-gray_100 grid grid-cols-4 py-8 px-4 rounded">
-                    {data?.map((item)=>(
-                         <div className="flex items-center gap-x-4 border-r border-r-gray_200 px-10 cursor-pointer transition-transform duration-300 hover:scale-110 ease-in-out">
+                <div className="grid grid-cols-1 gap-4 rounded border border-gray_100 px-4 py-5 sm:grid-cols-2 lg:grid-cols-4 lg:py-8">
+                    {data.map((item)=>(
+                         <div key={item.id} className="flex items-center gap-x-4 border-gray_200 px-4 lg:border-r lg:px-5">
                         <span>
-                            <item.icon color='text-gray_600 ' size={40} />
+                            <item.icon className='text-gray_600' size={32} />
                         </span>
                         <div className="">
                             <h1  className='body_sm_400 text-gray_900'>{item.title}</h1>

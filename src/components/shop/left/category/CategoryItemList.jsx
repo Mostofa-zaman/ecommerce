@@ -1,30 +1,19 @@
-import { Virtuoso } from "react-virtuoso";
-
-const CategoryItemList = ({ cItem = [], Caregoryfn }) => {
- 
-  return (
-    <div className="h-[400px]">
-      <p className="pt-6 pb-4">CATEGORY</p>
-
-      <Virtuoso
-        style={{ height: "100%" }}
-        data={cItem}
-        itemContent={(_, item) => (
-          <div
-            className="flex items-center gap-x-3 py-2 px-2 cursor-pointer"
-            key={item}
-            onClick={() => Caregoryfn(item)}
-          >
-            <input type="radio" id={item} name="citem" className="w-5 h-5 bg-primary_500" />
-
-            <label className="body_sm_400 text-gray_600" htmlFor={item}>
-              {item}
-            </label>
-          </div>
-        )}
-      />
+const CategoryItemList = ({ cItem = [], Caregoryfn, selectedCategory = "" }) => (
+  <fieldset className="mb-6">
+    <legend className="pb-3 font-semibold text-gray_900">Categories</legend>
+    <div className="max-h-64 space-y-2 overflow-y-auto">
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-gray_700">
+        <input type="radio" name="category" checked={!selectedCategory} onChange={() => Caregoryfn("")} />
+        All categories
+      </label>
+      {cItem.map((item) => (
+        <label key={item} className="flex cursor-pointer items-center gap-2 text-sm capitalize text-gray_700">
+          <input type="radio" name="category" checked={selectedCategory === item} onChange={() => Caregoryfn(item)} />
+          {item.replaceAll("-", " ")}
+        </label>
+      ))}
     </div>
-  );
-};
+  </fieldset>
+);
 
 export default CategoryItemList;

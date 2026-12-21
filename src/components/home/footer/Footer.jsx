@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { icons } from "../../../helpers/iconProvider";
 import { imagesProvider } from "../../../helpers/imgProvider";
 import Container from "../../commonComponent/Container";
@@ -6,23 +7,27 @@ const Footer = () => {
   /* ===================== DATA ===================== */
 
   const topCategory = [
-    { id: 1, name: "Computer & Laptop" },
-    { id: 2, name: "SmartPhone" },
-    { id: 3, name: "Headphone" },
-    { id: 4, name: "Accessories" },
-    { id: 5, name: "Camera & Photo" },
-    { id: 6, name: "TV & Homes" },
-    { id: 7, name: "Browse All Product", highlight: true },
+    { id: 1, name: "Smartphones", to: "/shop?category=smartphones" },
+    { id: 2, name: "Laptops", to: "/shop?category=laptops" },
+    { id: 3, name: "Furniture", to: "/shop?category=furniture" },
+    { id: 4, name: "Beauty", to: "/shop?category=beauty" },
+    { id: 5, name: "Groceries", to: "/shop?category=groceries" },
+    { id: 6, name: "Watches", to: "/shop?category=womens-watches" },
+    { id: 7, name: "Browse all products", to: "/shop", highlight: true },
   ];
 
   const quickLinks = [
-    { id: 1, name: "Shop Product" },
-    { id: 2, name: "Shopping Cart" },
-    { id: 3, name: "Wishlist" },
-    { id: 4, name: "Compare" },
-    { id: 5, name: "Track Order" },
-    { id: 6, name: "Customer Help" },
-    { id: 7, name: "About Us" },
+    { id: 1, name: "Shop products", to: "/shop" },
+    { id: 2, name: "Shopping cart", to: "/cart" },
+    { id: 3, name: "Wishlist", to: "/wishlist" },
+    { id: 4, name: "Track order", to: "/track-order" },
+    { id: 5, name: "Customer help", to: "/info/faq" },
+    { id: 6, name: "About us", to: "/info/about" },
+    { id: 7, name: "Contact us", to: "/info/contact" },
+    { id: 8, name: "Privacy policy", to: "/info/privacy" },
+    { id: 9, name: "Terms & conditions", to: "/info/terms" },
+    { id: 10, name: "Shipping policy", to: "/info/shipping" },
+    { id: 11, name: "Returns & refunds", to: "/info/returns" },
   ];
 
   const popularTags = [
@@ -53,7 +58,7 @@ const Footer = () => {
             <div className="lg:col-span-2 space-y-4">
               <img
                 src={imagesProvider.footerlogo}
-                alt="Kinbo footer logo"
+                alt="Clicon"
                 className="w-[160px] md:w-[177px]"
               />
 
@@ -108,12 +113,13 @@ const Footer = () => {
 
               <div className="flex flex-wrap gap-2">
                 {popularTags.map((tag, index) => (
-                  <button
+                  <Link
                     key={index}
+                    to={`/shop?search=${encodeURIComponent(tag)}`}
                     className="text-sm border border-gray_700 hover:bg-gray_800 hover:border-white transition px-3 py-[6px] rounded"
                   >
                     {tag}
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -125,8 +131,7 @@ const Footer = () => {
       {/* ===================== COPYRIGHT ===================== */}
       <div className="border-t border-gray_700 py-5 text-center">
         <p className="text-gray_400 text-sm">
-          Kinbo - eCommerce Template © 2025. Design by Templatecookie,
-          modified by Wasim
+          Clicon storefront © 2026
         </p>
       </div>
     </footer>
@@ -137,34 +142,18 @@ const Footer = () => {
 /* ===================== REUSABLE LIST COMPONENT ===================== */
 
 const FooterList = ({ title, items, showArrow }) => {
+  const Arrow = icons.BsArrowRight;
   return (
     <div>
       <h2 className="font-semibold mb-4">{title}</h2>
 
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
-          <li
-            key={item.id}
-            className={`group flex items-center gap-2 cursor-pointer relative overflow-hidden ${
-              item.highlight ? "text-warning_500" : ""
-            }`}
-          >
-            {!item.highlight && (
-              <span className="absolute left-[-40px] w-[30px] h-[3px] bg-warning_500 rounded transition-all duration-300 group-hover:left-0" />
-            )}
-
-            <span
-              className={`text-sm transition-all duration-300 ${
-                !item.highlight &&
-                "text-gray-400 group-hover:text-white group-hover:translate-x-[36px]"
-              }`}
-            >
-              {item.name}
-            </span>
-
-            {item.highlight && showArrow && (
-              <span className="text-lg">{icons.BsArrowRight}</span>
-            )}
+          <li key={item.id}>
+            <Link to={item.to} className={`group flex items-center gap-2 text-sm transition-colors hover:text-white ${item.highlight ? "text-warning_500" : "text-gray_400"}`}>
+              <span>{item.name}</span>
+              {item.highlight && showArrow && <Arrow aria-hidden="true" />}
+            </Link>
           </li>
         ))}
       </ul>

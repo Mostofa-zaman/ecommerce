@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
 
 
 /* -----------common color------- */
@@ -336,7 +336,7 @@
     stroke: rgb(5, 183, 44);
     stroke-width: 4px;
     stroke-dasharray: 126; 
-    stroke-dashoffset: calc(126 * var(--progress, ));
+    stroke-dashoffset: calc(126 * var(--progress, 0));
     transition: stroke-dashoffset 0.2s linear;
 }
 
@@ -349,9 +349,9 @@
 /*     navigation  */
 .swiper-button-next,
 .swiper-button-prev {
-  color: red !important; 
+  color: var(--secondary_700) !important;
   --swiper-navigation-size: 35px; 
-   background-color: rgb(227, 168, 43);
+   background-color: var(--warning_500);
    border-radius: 50%;
    width: 50px !important;
    height: 50px !important;
@@ -361,7 +361,7 @@
 
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
-  color: blue !important;
+  color: var(--secondary_900) !important;
 }
 .swiper-button-next {
   right: -3px !important;

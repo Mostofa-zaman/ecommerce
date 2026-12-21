@@ -1,171 +1,144 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import BreadCrumb from "../components/commonComponent/BreadCrumb";
 import Container from "../components/commonComponent/Container";
+import ErrorPage from "../components/commonComponent/error/Error";
 import Product from "../components/commonComponent/Product";
 import CategoryItemList from "../components/shop/left/category/CategoryItemList";
-import CategoryList from "../components/shop/left/category/CategoryList";
 import PopularBrand from "../components/shop/left/PopularBrand/PopularBrand";
 import PopularTags from "../components/shop/left/PopularTag/PopularTags";
 import PriceRange from "../components/shop/left/PriceRange/PriceRange";
 import SearchTab from "../components/shop/right/SearchTab";
-import { imagesProvider } from "../helpers/imgProvider";
-import {
-  useCategory,
-  usegetproductbycategory,
-  useProduct,
-} from "../hooks/useCategory";
-import ErrorPage from "../components/commonComponent/error/Error";
-import ProductSkeleton from "../components/Skeletion/ProductSkeleton";
+import { useCategory, useProduct } from "../hooks/useCategory";
+
+const PAGE_SIZE = 12;
+const EMPTY_PRODUCTS = [];
 
 const Shop = () => {
-  const [searchitemCategory, setSearchitemCategory] = useState(null);
-  const [category, setCategory] = useState(null);
-  const [priceRange, setPriceRange] = useState([0, 1000]);
-  const [rating, setRating] = useState(null);
-  const [search, setSearch] = useState("");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const params = new URLSearchParams(location.search);
+  const [category, setCategory] = useState(params.get("category") || "");
+  const [priceRange, setPriceRange] = useState([0, 2000]);
+  const [rating, setRating] = useState(0);
+  const [brand, setBrand] = useState("");
+  const [search, setSearch] = useState(params.get("search") || "");
+  const [sort, setSort] = useState(params.get("sort") || "popular");
+  const [page, setPage] = useState(1);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const {
-    isPending: categoryListPending,
-    error: categoryListError,
-    data: categoryListData,
-  } = useCategory();
+  const { isPending: productsPending, error: productsError, data, refetch } = useProduct();
+  const { data: categoryData } = useCategory();
 
-  const {
-    isPending: productPending,
-    error: productError,
-    data: productData,
-  } = useProduct();
-  const {
-    isPending: filterPending,
-    error: filterError,
-    data: filterData,
-    refetch,
-  } = usegetproductbycategory(searchitemCategory);
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    setCategory(query.get("category") || "");
+    setSearch(query.get("search") || "");
+    setSort(query.get("sort") || "popular");
+    setPage(1);
+  }, [location.search]);
 
-  const handleCategory = (item) => {
-    setSearchitemCategory(item);
-  };
+  const products = data?.data?.products || EMPTY_PRODUCTS;
+  const categories = categoryData?.data || [...new Set(products.map((item) => item.category).filter(Boolean))].sort();
+  const brands = [...new Set(products.map((item) => item.brand).filter(Boolean))].sort();
 
-  if (categoryListPending || productPending) {
-    return <ProductSkeleton />;
-  }
-
-  if (categoryListError) {
-    return (
-      <ErrorPage massage={categoryListError.massage} onRefetch={refetch} />
-    );
-  }
-
-  // all products
-  const products = productData?.data?.products || [];
-
-  // filtering system
-  const filteredProducts = products
-    ?.filter((item) => {
-      if (!category) return true;
-      return item.category === category;
-    })
-    ?.filter((item) => {
-      return item.price >= priceRange[0] && item.price <= priceRange[1];
-    })
-    ?.filter((item) => {
-      if (!rating) return true;
-      return item.rating >= rating;
-    })
-    ?.filter((item) => {
-      if (!search) return true;
-      return item.title.toLowerCase().includes(search.toLowerCase());
+  const filteredProducts = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+    const filtered = products.filter((item) => {
+      const matchesSearch = !normalizedSearch || [
+        item.title,
+        item.description,
+        item.brand,
+        ...(item.tags || []),
+      ].filter(Boolean).join(" ").toLowerCase().includes(normalizedSearch);
+      return (
+        (!category || item.category === category) &&
+        item.price >= priceRange[0] &&
+        item.price <= priceRange[1] &&
+        (!rating || item.rating >= rating) &&
+        (!brand || item.brand === brand) &&
+        matchesSearch
+      );
     });
 
+    return filtered.sort((a, b) => {
+      if (sort === "price-low") return a.price - b.price;
+      if (sort === "price-high") return b.price - a.price;
+      if (sort === "latest") {
+        const dateA = Date.parse(a.meta?.createdAt || "");
+        const dateB = Date.parse(b.meta?.createdAt || "");
+        return dateB - dateA || b.id - a.id;
+      }
+      return (b.rating || 0) - (a.rating || 0) || (b.reviews?.length || 0) - (a.reviews?.length || 0);
+    });
+  }, [products, category, priceRange, rating, brand, search, sort]);
+
+  useEffect(() => setPage(1), [category, priceRange, rating, brand, search, sort]);
+
+  if (productsError) {
+    return <><BreadCrumb /><ErrorPage message="We couldn’t load the shop" onRefetch={refetch} /></>;
+  }
+
+  const pageCount = Math.ceil(filteredProducts.length / PAGE_SIZE);
+  const visibleProducts = filteredProducts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const clearFilters = () => {
+    navigate("/shop", { replace: true });
+    setCategory("");
+    setPriceRange([0, 2000]);
+    setRating(0);
+    setBrand("");
+    setSearch("");
+  };
+
   return (
-    <div>
+    <>
       <BreadCrumb />
-      <Container>
-        <div className="grid grid-cols-[25%75%] gap-6">
-          {/* LEFT SIDE */}
-          <div>
-            <CategoryList>
-              <CategoryItemList
-                cItem={[...categoryListData.data]}
-                Caregoryfn={handleCategory}
-              />
-            </CategoryList>
-            <PriceRange priceRange={priceRange} setPriceRange={setPriceRange} />
-            {/* Rating */}
-            <div className="pt-10">
-              <h2 className="pb-3 font-semibold">Rating</h2>
-              {[5, 4, 3, 2].map((item) => (
-                <div
-                  key={item}
-                  className="cursor-pointer"
-                  onClick={() => setRating(item)}
-                >
-                  ⭐ {item} Star & Up
-                </div>
-              ))}
+      <Container className="px-4">
+        <main className="py-8">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h1 className="heading2 text-gray_900">Shop products</h1>
+              <p className="mt-1 text-sm text-gray_600">{filteredProducts.length} products found</p>
             </div>
-            <PopularBrand />
-            <PopularTags />
-            <div className="bg-gray_100 w-full my-6">
-              <img
-                src={imagesProvider.shopleftimg}
-                alt="watch"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <button type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)} className="rounded border border-gray_200 px-4 py-2 text-sm sm:hidden">
+              {filtersOpen ? "Hide filters" : "Show filters"}
+            </button>
           </div>
-          {/* RIGHT SIDE */}
-          <div>
-            <SearchTab setSearch={setSearch} />
 
-            {/* Active Filters */}
-            <div className="flex items-center bg-gray_50 py-4 px-4">
-              <div className="flex items-center gap-x-4">
-                {category && (
-                  <div className="flex gap-x-2 bg-white px-2 py-1">
-                    Category: {category}
-                    <span
-                      className="cursor-pointer"
-                      onClick={() => setCategory(null)}
-                    >
-                      ❌
-                    </span>
-                  </div>
-                )}
-
-                {rating && (
-                  <div className="flex gap-x-2 bg-white px-2 py-1">
-                    Rating: {rating} Star
-                    <span
-                      className="cursor-pointer"
-                      onClick={() => setRating(null)}
-                    >
-                      ❌
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex gap-x-2 bg-white px-2 py-1">
-                  Price: ${priceRange[0]} - ${priceRange[1]}
+          <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+            <aside className={`${filtersOpen ? "block" : "hidden"} rounded-lg border border-gray_100 p-4 sm:block`}>
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="font-semibold text-gray_900">Filters</h2>
+                <button type="button" onClick={clearFilters} className="text-sm text-primary_700 underline">Clear all</button>
+              </div>
+              <CategoryItemList cItem={categories} Caregoryfn={setCategory} selectedCategory={category} />
+              <PriceRange priceRange={priceRange} setPriceRange={setPriceRange} />
+              <fieldset className="mb-6">
+                <legend className="mb-3 font-semibold text-gray_900">Rating</legend>
+                <div className="space-y-2">
+                  {[4, 3, 2, 1].map((value) => <label key={value} className="flex items-center gap-2 text-sm text-gray_700"><input type="radio" name="rating" checked={rating === value} onChange={() => setRating(value)} />{value} stars & up</label>)}
+                  <label className="flex items-center gap-2 text-sm text-gray_700"><input type="radio" name="rating" checked={!rating} onChange={() => setRating(0)} />Any rating</label>
                 </div>
-              </div>
+              </fieldset>
+              <PopularBrand brands={brands} selectedBrand={brand} onSelect={setBrand} />
+              <PopularTags onSelect={setSearch} />
+            </aside>
 
-              <div className="ml-auto">
-                <span>{filteredProducts.length} Results found</span>
-              </div>
-            </div>
-
-            {/* Products */}
-            <Product
-              productInfo={filterData ?? productData}
-              isLoading={productPending}
-              isError={productError}
-              partialItemLoad={30}
-            />
+            <section aria-label="Product results" className="min-w-0">
+              <SearchTab setSearch={setSearch} search={search} sort={sort} setSort={setSort} />
+              <Product productInfo={{ products: visibleProducts }} isLoading={productsPending} isError={productsError} />
+              {!productsPending && filteredProducts.length > 0 && (
+                <nav aria-label="Product pages" className="mt-7 flex flex-wrap items-center justify-center gap-2">
+                  <button type="button" disabled={page === 1} onClick={() => setPage((current) => current - 1)} className="rounded border border-gray_200 px-3 py-2 disabled:opacity-40">Previous</button>
+                  {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) => <button key={pageNumber} type="button" aria-current={pageNumber === page ? "page" : undefined} onClick={() => setPage(pageNumber)} className={`rounded border px-3 py-2 ${pageNumber === page ? "border-secondary_700 bg-secondary_700 text-white" : "border-gray_200"}`}>{pageNumber}</button>)}
+                  <button type="button" disabled={page >= pageCount} onClick={() => setPage((current) => current + 1)} className="rounded border border-gray_200 px-3 py-2 disabled:opacity-40">Next</button>
+                </nav>
+              )}
+            </section>
           </div>
-        </div>
+        </main>
       </Container>
-    </div>
+    </>
   );
 };
 

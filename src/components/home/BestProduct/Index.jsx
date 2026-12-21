@@ -1,13 +1,13 @@
 import React from "react";
 import Container from "../../commonComponent/Container";
-import { usegetproductbylimit } from "../../../hooks/useCategory";
+import { useGetProductByLimit } from "../../../hooks/useCategory";
 import ErrorPage from "../../commonComponent/error/Error";
 import { BestSellingProductContent } from "../../commonComponent/BestSellingProductContent";
 
 const BestProduct = () => {
-  const { isPending, error, data, refetch } = usegetproductbylimit();
+  const { isPending, error, data, refetch } = useGetProductByLimit();
   if (error) {
-    return <ErrorPage error={error} onRefetch={refetch} />;
+    return <ErrorPage message="We couldn’t load recommendations" onRefetch={refetch} />;
   }
   if (isPending) {
     return <div className="">loading...</div>;
@@ -18,37 +18,33 @@ const BestProduct = () => {
   const bestproduct = [
     {
       id: 1,
-      start: 0,  
-      end: 3,
-      title: "FLASH SALE TODAY",
+      title: "TOP RATED",
+      products: [...products].sort((a, b) => b.rating - a.rating).slice(0, 3),
     },
     {
       id: 2,
-      start: 3,
-      end: 6,
-      title: "BEST SELLER",
+      title: "BEST SELLERS",
+      products: [...products].sort((a, b) => (b.reviews?.length || 0) - (a.reviews?.length || 0)).slice(3, 6),
     },
     {
       id: 3,
-      start: 6,
-      end: 9,
-      title: "TOP RATED",
+      title: "GREAT SAVINGS",
+      products: [...products].sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 3),
     },
     {
       id: 4,
-      start: 9,
-      end: 12,
       title: "NEW ARRIVALS",
+      products: [...products].sort((a, b) => b.id - a.id).slice(0, 3),
     },
   ];
   return (
-    <section className="py-40">
+    <section className="py-14 sm:py-20">
       <Container>
-        <div className="grid grid-cols-4 gap-x-4 items-center justify-between">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
             {bestproduct?.map((item)=>( 
                 <div key={item.id}>
-                <BestSellingProductContent productlist={products.slice(item.start , item.end)}
-            title={ item.title || `FLASH SALE TODAY`}
+                <BestSellingProductContent productlist={item.products}
+            title={ item.title}
           />
                 </div>
             ))}

@@ -1,45 +1,19 @@
-import React from 'react'
-
-const PopularBrand = () => {
-    const popularBrands = [
-  { name: "Apple", checked: true },
-  { name: "Google", checked: true },
-  { name: "Microsoft", checked: true },
-  { name: "Samsung", checked: false },
-  { name: "Dell", checked: false },
-  { name: "HP", checked: true },
-  { name: "Symphony", checked: false },
-  { name: "Xiaomi", checked: false },
-  { name: "Sony", checked: false },
-  { name: "Panasonic", checked: true },
-  { name: "LG", checked: true },
-  { name: "Intel", checked: false },
-  { name: "One Plus", checked: false },
-];
-  return (
-    <div className="pt-10">
-      <h2 className="pb-4">POPULAR BRAND</h2>
-    <ul className="grid grid-cols-2 gap-y-3 cursor-pointer">
-  {popularBrands.map((brand) => (
-    <div key={brand.name} className="flex items-center gap-x-2">
-      <input
-        type="radio"
-        id={brand.name}
-        name="popularBrand"
-   
-      />
-      <label
-        htmlFor={brand.name}
-         name="popularBrand"
-        className="body_sm_600 text-gray_600 cursor-pointer"
-      >
-        {brand.name}
+const PopularBrand = ({ brands = [], selectedBrand = "", onSelect }) => (
+  <fieldset className="mb-6">
+    <legend className="mb-3 font-semibold text-gray_900">Brand</legend>
+    <div className="grid max-h-52 grid-cols-2 gap-2 overflow-y-auto">
+      <label className="flex items-center gap-2 text-sm text-gray_700">
+        <input type="radio" name="brand" checked={!selectedBrand} onChange={() => onSelect("")} />
+        All brands
       </label>
+      {brands.map((brand) => (
+        <label key={brand} className="flex items-center gap-2 text-sm text-gray_700">
+          <input type="radio" name="brand" checked={selectedBrand === brand} onChange={() => onSelect(brand)} />
+          {brand}
+        </label>
+      ))}
     </div>
-  ))}
-</ul>
-    </div>
-  )
-}
+  </fieldset>
+);
 
-export default PopularBrand
+export default PopularBrand;

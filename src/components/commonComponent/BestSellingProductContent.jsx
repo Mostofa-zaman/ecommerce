@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 export const BestSellingProductContent = ({ productlist, title }) => {
   if (!productlist || productlist.length === 0) {
@@ -17,9 +18,10 @@ export const BestSellingProductContent = ({ productlist, title }) => {
 
         {/* product details */}
         {productlist.map((p, index) => (
-          <div
-            key={index}
-            className="grid grid-cols-[30%_70%] border border-gray_50 px-3 py-2"
+          <Link
+            to={`/product/${p.id}`}
+            key={p.id || index}
+            className="grid grid-cols-[30%_70%] border border-gray_100 px-3 py-2 hover:border-primary_300"
           >
             <img
               loading="lazy"
@@ -32,9 +34,9 @@ export const BestSellingProductContent = ({ productlist, title }) => {
               <h3 className="body_sm_400 text-gray_900 w-fit truncate">
                 {p.title}
               </h3>
-              <p>${p.price}</p>
+              <p className="font-semibold text-secondary_700">${(p.price * (1 - (p.discountPercentage || 0) / 100)).toFixed(2)}</p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

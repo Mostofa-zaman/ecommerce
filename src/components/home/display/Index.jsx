@@ -1,21 +1,22 @@
 import React from 'react'
 import Container from '../../commonComponent/Container'
 import { imagesProvider } from '../../../helpers/imgProvider'
+import { Link } from 'react-router'
 const Display = () => {
   return (
     <section>
       <Container>
-        <div className="grid grid-cols-2 gap-5 pt-15">
-          <div className="">
+        <div className="grid grid-cols-1 gap-4 py-10 sm:grid-cols-2 sm:gap-5">
+          <Link to="/shop" aria-label="Shop the featured promotion">
             <picture>
-              <img src={imagesProvider.displayone} alt={imagesProvider.displayone} />
+              <img src={imagesProvider.displayone} alt="Featured Clicon promotion" className="w-full rounded-lg" loading="lazy" />
             </picture>
-          </div>
-          <div className="">
+          </Link>
+          <Link to="/shop" aria-label="Explore featured products">
             <picture>
-              <img src={imagesProvider.displaytwo} alt={imagesProvider.displaytwo} />
+              <img src={imagesProvider.displaytwo} alt="Explore featured products" className="w-full rounded-lg" loading="lazy" />
             </picture>
-          </div>
+          </Link>
         </div>
       </Container>
     </section>
