@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import BreadCrumb from "../components/commonComponent/BreadCrumb";
 import Container from "../components/commonComponent/Container";
 import ErrorPage from "../components/commonComponent/error/Error";
@@ -10,6 +10,7 @@ import PopularTags from "../components/shop/left/PopularTag/PopularTags";
 import PriceRange from "../components/shop/left/PriceRange/PriceRange";
 import SearchTab from "../components/shop/right/SearchTab";
 import { useCategory, useProduct } from "../hooks/useCategory";
+import { imagesProvider } from "../helpers/imgProvider";
 
 const PAGE_SIZE = 12;
 const EMPTY_PRODUCTS = [];
@@ -89,28 +90,25 @@ const Shop = () => {
     setBrand("");
     setSearch("");
   };
+  const activeFilters = [
+    category && { label: category.replaceAll("-", " "), clear: () => setCategory("") },
+    brand && { label: brand, clear: () => setBrand("") },
+    rating > 0 && { label: `${rating} Star Rating`, clear: () => setRating(0) },
+    (priceRange[0] > 0 || priceRange[1] < 2000) && { label: `$${priceRange[0]}–$${priceRange[1]}`, clear: () => setPriceRange([0, 2000]) },
+    search.trim() && { label: `“${search.trim()}”`, clear: () => setSearch("") },
+  ].filter(Boolean);
 
   return (
     <>
       <BreadCrumb />
       <Container className="px-4">
         <main className="py-8">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="heading2 text-gray_900">Shop products</h1>
-              <p className="mt-1 text-sm text-gray_600">{filteredProducts.length} products found</p>
-            </div>
+          <h1 className="sr-only">Shop products</h1>
+          <div className="grid items-start gap-6 lg:grid-cols-[312px_minmax(0,1fr)]">
             <button type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)} className="rounded border border-gray_200 px-4 py-2 text-sm sm:hidden">
               {filtersOpen ? "Hide filters" : "Show filters"}
             </button>
-          </div>
-
-          <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-            <aside className={`${filtersOpen ? "block" : "hidden"} rounded-lg border border-gray_100 p-4 sm:block`}>
-              <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-semibold text-gray_900">Filters</h2>
-                <button type="button" onClick={clearFilters} className="text-sm text-primary_700 underline">Clear all</button>
-              </div>
+            <aside className={`clicon-shop-filters ${filtersOpen ? "block" : "hidden"} border border-gray_100 p-4 sm:block`}>
               <CategoryItemList cItem={categories} Caregoryfn={setCategory} selectedCategory={category} />
               <PriceRange priceRange={priceRange} setPriceRange={setPriceRange} />
               <fieldset className="mb-6">
@@ -122,10 +120,25 @@ const Shop = () => {
               </fieldset>
               <PopularBrand brands={brands} selectedBrand={brand} onSelect={setBrand} />
               <PopularTags onSelect={setSearch} />
+              <Link to="/shop?search=Watch" aria-label="Shop featured watch promotion" className="mt-2 block overflow-hidden border border-primary_100">
+                <img src={imagesProvider.shopleftimg} alt="Featured watch promotion" loading="lazy" className="h-auto w-full" />
+              </Link>
             </aside>
 
             <section aria-label="Product results" className="min-w-0">
               <SearchTab setSearch={setSearch} search={search} sort={sort} setSort={setSort} />
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 bg-gray_50 px-4 py-3 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-gray_600">Active Filters:</span>
+                  {activeFilters.length ? activeFilters.map((filter) => (
+                    <button key={filter.label} type="button" onClick={filter.clear} className="inline-flex items-center gap-2 border-b border-transparent px-1 text-gray_900 hover:border-primary_500">
+                      {filter.label}<span aria-hidden="true" className="text-gray_400">×</span>
+                    </button>
+                  )) : <span className="text-gray_500">None</span>}
+                  {activeFilters.length > 0 && <button type="button" onClick={clearFilters} className="ml-1 text-primary_600 hover:underline">Clear all</button>}
+                </div>
+                <p className="whitespace-nowrap text-gray_700"><strong>{filteredProducts.length}</strong> results found.</p>
+              </div>
               <Product productInfo={{ products: visibleProducts }} isLoading={productsPending} isError={productsError} />
               {!productsPending && filteredProducts.length > 0 && (
                 <nav aria-label="Product pages" className="mt-7 flex flex-wrap items-center justify-center gap-2">

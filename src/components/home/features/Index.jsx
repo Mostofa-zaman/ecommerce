@@ -1,13 +1,13 @@
-import React from 'react'
 import Container from '../../commonComponent/Container'
 import { icons } from '../../../helpers/iconProvider'
+import { FiPackage } from 'react-icons/fi'
 
 const Features = () => {
-    const { FaCcPaypal, CiTrophy, MdOutlinePayment, BsHeadphones } = icons
+    const { CiTrophy, MdOutlinePayment, BsHeadphones } = icons
     const data = [
         {
             id: 1,
-            icon: FaCcPaypal  ,
+            icon: FiPackage,
             title: "Fasted Delivery",
             description: "Delivery in 24/H",
 
@@ -21,9 +21,9 @@ const Features = () => {
         },
         {
             id: 3,
-            icon: MdOutlinePayment  ,
-            title: "Your money is safe",
-            description: "Secure Payment",
+            icon: MdOutlinePayment,
+            title: "Secure Payment",
+            description: "Your money is safe",
 
         },
         {
@@ -44,7 +44,7 @@ const Features = () => {
                             <item.icon className='text-gray_600' size={32} />
                         </span>
                         <div className="">
-                            <h1  className='body_sm_400 text-gray_900'>{item.title}</h1>
+                            <h1  className='body_sm_400 uppercase text-gray_900'>{item.title}</h1>
                             <p className='text-gray_600 label3 '>{item.description}</p>
                         </div>
                     </div>

@@ -18,8 +18,8 @@ const BestProduct = () => {
   const bestproduct = [
     {
       id: 1,
-      title: "TOP RATED",
-      products: [...products].sort((a, b) => b.rating - a.rating).slice(0, 3),
+      title: "FLASH SALE TODAY",
+      products: [...products].sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 3),
     },
     {
       id: 2,
@@ -28,12 +28,12 @@ const BestProduct = () => {
     },
     {
       id: 3,
-      title: "GREAT SAVINGS",
-      products: [...products].sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 3),
+      title: "TOP RATED",
+      products: [...products].sort((a, b) => b.rating - a.rating).slice(0, 3),
     },
     {
       id: 4,
-      title: "NEW ARRIVALS",
+      title: "NEW ARRIVAL",
       products: [...products].sort((a, b) => b.id - a.id).slice(0, 3),
     },
   ];

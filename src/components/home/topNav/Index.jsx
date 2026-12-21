@@ -1,12 +1,20 @@
-import React from "react";
 import Container from "../../commonComponent/Container";
-import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaPinterestP,
+  FaRedditAlien,
+  FaTwitter,
+  FaYoutube,
+} from "react-icons/fa";
 
 const topNav = [
-  { id: 1, icon: FaFacebookF },
-  { id: 2, icon: FaTwitter },
-  { id: 3, icon: FaInstagram },
-  { id: 4, icon: FaYoutube },
+  { id: 1, icon: FaTwitter },
+  { id: 2, icon: FaFacebookF },
+  { id: 3, icon: FaPinterestP },
+  { id: 4, icon: FaRedditAlien },
+  { id: 5, icon: FaYoutube },
+  { id: 6, icon: FaInstagram },
 ];
 
 const TopNav = () => {
@@ -28,8 +36,8 @@ const TopNav = () => {
               {topNav.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <span key={item.id} className="cursor-pointer">
-                    <Icon size={16} color="#fff" />
+                  <span key={item.id} aria-hidden="true">
+                  <Icon size={16} color="#fff" />
                   </span>
                 );
               })}

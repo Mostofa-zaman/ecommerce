@@ -1,41 +1,38 @@
-import React from "react";
+import { useState } from "react";
 import Container from "../../commonComponent/Container";
-import { imagesProvider } from "../../../helpers/imgProvider";
 import { FaArrowRight } from "react-icons/fa";
 import { Link } from "react-router";
-//
 
 const Header = () => {
-  return (
-    <section className="bg-gray_900 py-[18px]">
-      <Container>
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-y-4">
-          {/* logo */}
-          <Link to="/" aria-label="Clicon home" className="flex justify-center sm:justify-start">
-            <img
-              src={imagesProvider.logo}
-              alt="Clicon"
-              className="w-[110px] sm:w-auto"
-            />
-          </Link>
+  const [visible, setVisible] = useState(true);
 
-          {/* middle offer */}
-          <div className="flex items-center gap-x-2 sm:gap-x-4">
-            <h3 className="lable3 text-gray_00 text-sm sm:text-base">Up to</h3>
-            <span className="display4 text-warning_500 text-lg sm:text-2xl">
-              59%
-            </span>
-            <h3 className="body_xl_600 text-gray_00 text-sm sm:text-base">
-              OFF
-            </h3>
+  if (!visible) return null;
+
+  return (
+    <section className="bg-gray_900 py-3 text-white sm:py-4">
+      <Container>
+        <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+          <div className="flex items-center justify-center gap-2 text-lg sm:justify-start">
+            <span className="-rotate-3 bg-warning_400 px-2 py-1 text-sm font-bold text-gray_900">Black</span>
+            <span>Friday</span>
           </div>
 
-          {/* button */}
-          <Link to="/shop" className="w-full rounded bg-warning_500 px-5 py-3 text-center text-gray_900 transition-colors hover:bg-warning_400 sm:w-auto">
-            <span className="heading7 flex items-center justify-center gap-x-3 text-sm sm:text-base">
-              Shop now <FaArrowRight />
+          <div className="flex items-center justify-center gap-x-2 sm:gap-x-3">
+            <span className="text-sm">Up to</span>
+            <span className="text-3xl font-semibold leading-none text-warning_500 sm:text-4xl">
+              59%
             </span>
-          </Link>
+            <span className="text-sm">OFF</span>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 sm:justify-end">
+            <Link to="/shop" className="flex items-center gap-2 rounded bg-warning_500 px-5 py-3 text-sm font-bold uppercase text-gray_900 transition-colors hover:bg-warning_400">
+              Shop now <FaArrowRight aria-hidden="true" />
+            </Link>
+            <button type="button" onClick={() => setVisible(false)} aria-label="Close sale banner" className="rounded bg-gray_800 px-3 py-2 text-lg leading-none text-gray_00 hover:bg-gray_700">
+              ×
+            </button>
+          </div>
         </div>
       </Container>
     </section>

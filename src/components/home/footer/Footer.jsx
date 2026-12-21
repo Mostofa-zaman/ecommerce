@@ -20,14 +20,15 @@ const Footer = () => {
     { id: 1, name: "Shop products", to: "/shop" },
     { id: 2, name: "Shopping cart", to: "/cart" },
     { id: 3, name: "Wishlist", to: "/wishlist" },
-    { id: 4, name: "Track order", to: "/track-order" },
-    { id: 5, name: "Customer help", to: "/info/faq" },
-    { id: 6, name: "About us", to: "/info/about" },
-    { id: 7, name: "Contact us", to: "/info/contact" },
-    { id: 8, name: "Privacy policy", to: "/info/privacy" },
-    { id: 9, name: "Terms & conditions", to: "/info/terms" },
-    { id: 10, name: "Shipping policy", to: "/info/shipping" },
-    { id: 11, name: "Returns & refunds", to: "/info/returns" },
+    { id: 4, name: "Compare", to: "/compare" },
+    { id: 5, name: "Track order", to: "/track-order" },
+    { id: 6, name: "Customer help", to: "/info/faq" },
+    { id: 7, name: "About us", to: "/info/about" },
+    { id: 8, name: "Contact us", to: "/info/contact" },
+    { id: 9, name: "Privacy policy", to: "/info/privacy" },
+    { id: 10, name: "Terms & conditions", to: "/info/terms" },
+    { id: 11, name: "Shipping policy", to: "/info/shipping" },
+    { id: 12, name: "Returns & refunds", to: "/info/returns" },
   ];
 
   const popularTags = [

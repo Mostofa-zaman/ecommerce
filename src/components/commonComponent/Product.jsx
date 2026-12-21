@@ -5,18 +5,21 @@ import { addToCart } from "../../features/addtocart";
 import { toggleWishlistItem } from "../../features/store";
 import ProductSkeleton from "../Skeletion/ProductSkeleton";
 import Star from "./Star";
+import { FiCheck, FiRefreshCw, FiShoppingCart } from "react-icons/fi";
+import { toggleCompareItem } from "../../features/store";
 
 const formatPrice = (price) => `$${Number(price).toFixed(2)}`;
 
 const Product = ({ productInfo, isLoading, isError }) => {
   const dispatch = useDispatch();
   const wishlist = useSelector((state) => state.wishlistStore.items);
+  const compared = useSelector((state) => state.compareStore.items);
   const [addedIds, setAddedIds] = useState([]);
   const products = productInfo?.data?.products || productInfo?.products || [];
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: 8 }, (_, index) => (
           <ProductSkeleton key={index} />
         ))}
@@ -45,6 +48,7 @@ const Product = ({ productInfo, isLoading, isError }) => {
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
       {products.map((product) => {
         const isWishlisted = wishlist.some((item) => item.id === product.id);
+        const isCompared = compared.some((item) => item.id === product.id);
         const isAdded = addedIds.includes(product.id);
         const discountedPrice =
           product.price * (1 - (product.discountPercentage || 0) / 100);
@@ -52,24 +56,24 @@ const Product = ({ productInfo, isLoading, isError }) => {
         return (
           <article
             key={product.id}
-            className="group relative flex min-w-0 flex-col rounded-xl border border-gray_100 bg-white p-3 transition-shadow hover:shadow-lg sm:p-4"
+            className="group relative flex min-w-0 flex-col border border-gray_100 bg-white p-3 transition-shadow hover:shadow-md sm:p-4"
           >
             <div className="relative">
               <Link
                 to={`/product/${product.id}`}
                 aria-label={`View ${product.title}`}
-                className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-gray_50"
+                className="flex h-36 items-center justify-center overflow-hidden bg-white sm:h-44"
               >
                 <img
                   src={product.thumbnail || product.images?.[0]}
                   alt={product.title}
                   loading="lazy"
-                  className="h-full w-full object-contain p-2 transition-transform group-hover:scale-105"
+                  className="h-full w-full object-contain p-2"
                 />
               </Link>
               {product.discountPercentage > 0 && (
-                <span className="absolute left-2 top-2 rounded bg-danger_500 px-2 py-1 text-xs font-semibold text-white">
-                  -{Math.round(product.discountPercentage)}%
+                <span className="absolute left-0 top-0 rounded-sm bg-danger_500 px-2 py-1 text-xs font-semibold text-white">
+                  {Math.round(product.discountPercentage)}% OFF
                 </span>
               )}
               <button
@@ -77,10 +81,33 @@ const Product = ({ productInfo, isLoading, isError }) => {
                 aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
                 aria-pressed={isWishlisted}
                 onClick={() => dispatch(toggleWishlistItem(product))}
-                className="absolute right-2 top-2 rounded-full bg-white p-2 text-lg shadow hover:text-danger_500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary_500"
+                className="absolute right-1 top-1 rounded-full bg-white p-2 text-lg text-gray_600 shadow-sm hover:text-danger_500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary_500"
               >
                 {isWishlisted ? "♥" : "♡"}
               </button>
+              <div className="pointer-events-auto absolute inset-x-0 bottom-2 flex justify-center gap-2 opacity-100 transition-opacity md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
+                <button
+                  type="button"
+                  aria-label={isCompared ? `Remove ${product.title} from compare` : `Add ${product.title} to compare`}
+                  aria-pressed={isCompared}
+                  onClick={() => dispatch(toggleCompareItem(product))}
+                  className={`flex h-10 w-10 items-center justify-center rounded bg-white shadow-sm hover:text-primary_600 ${isCompared ? "text-primary_600" : "text-gray_700"}`}
+                >
+                  <FiRefreshCw aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  disabled={product.stock <= 0}
+                  aria-label={isAdded ? `${product.title} added to cart` : `Add ${product.title} to cart`}
+                  onClick={() => {
+                    dispatch(addToCart(product));
+                    setAddedIds((ids) => ids.includes(product.id) ? ids : [...ids, product.id]);
+                  }}
+                  className="flex h-10 w-10 items-center justify-center rounded bg-primary_500 text-white hover:bg-primary_600 disabled:bg-gray_300"
+                >
+                  {isAdded ? <FiCheck aria-hidden="true" /> : <FiShoppingCart aria-hidden="true" />}
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-1 flex-col pt-3">
@@ -90,30 +117,19 @@ const Product = ({ productInfo, isLoading, isError }) => {
               </div>
               <Link
                 to={`/product/${product.id}`}
-                className="mt-2 line-clamp-2 min-h-10 text-sm text-gray_800 hover:text-primary_600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary_500"
+                className="mt-2 line-clamp-2 min-h-10 text-sm text-gray_900 hover:text-primary_600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary_500"
               >
                 {product.title}
               </Link>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-                <span className="font-semibold text-secondary_700">{formatPrice(discountedPrice)}</span>
+                <span className="font-semibold text-secondary_500">{formatPrice(discountedPrice)}</span>
                 {product.discountPercentage > 0 && (
                   <del className="text-xs text-gray_500">{formatPrice(product.price)}</del>
                 )}
               </div>
-              <p className={`mt-1 text-xs ${product.stock > 0 ? "text-success_600" : "text-danger_600"}`}>
+              <p className={`mt-1 text-[11px] ${product.stock > 0 ? "text-success_600" : "text-danger_600"}`}>
                 {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
               </p>
-              <button
-                type="button"
-                disabled={product.stock <= 0}
-                onClick={() => {
-                  dispatch(addToCart(product));
-                  setAddedIds((ids) => ids.includes(product.id) ? ids : [...ids, product.id]);
-                }}
-                className="mt-3 w-full rounded bg-primary_500 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary_600 disabled:cursor-not-allowed disabled:bg-gray_300"
-              >
-                {product.stock <= 0 ? "Out of stock" : isAdded ? "Added to cart ✓" : "Add to cart"}
-              </button>
             </div>
           </article>
         );

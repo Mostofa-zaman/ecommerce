@@ -6,9 +6,12 @@ import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import ErrorPage from "../../commonComponent/error/Error";
+import { useProduct } from "../../../hooks/useCategory";
 
 const Category = () => {
   const { isPending, error, data, refetch } = useCategory();
+  const { data: productData } = useProduct();
+  const products = productData?.data?.products || [];
   if (isPending) {
     return (
       <div className="">
@@ -44,11 +47,15 @@ const Category = () => {
             clickable: true,
           }}
         >
-          {data?.data?.map((item) => (
-            <SwiperSlide key={item}>
-              <CategoryItem item={item} />
-            </SwiperSlide>
-          ))}
+          {data?.data?.map((item) => {
+            const category = typeof item === "string" ? item : item?.slug || item?.name;
+            const product = products.find((entry) => entry.category === category);
+            return (
+              <SwiperSlide key={category}>
+                <CategoryItem item={item} image={product?.thumbnail || product?.images?.[0]} />
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
       </Container>
     </section>

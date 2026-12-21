@@ -26,7 +26,7 @@ export const BestSellingProductContent = ({ productlist, title }) => {
             <img
               loading="lazy"
               src={p.images?.[0]}
-              className="w-[80px] h-[80px] object-cover object-center bg-blend-color-dodge"
+              className="w-[80px] h-[80px] object-contain object-center"
               alt={p.title || "product"}
             />
 

@@ -13,6 +13,7 @@ import AddToCart from "./pages/AddToCart";
 import {
   AccountPage,
   AuthPage,
+  ComparePage,
   CheckoutPage,
   InformationPage,
   TrackOrderPage,
@@ -33,6 +34,7 @@ function App() {
               <Route path="product/:id" element={<ProductsDetailsPge/>} />
               <Route path="cart" element={<AddToCart/>} />
               <Route path="wishlist" element={<WishlistPage />} />
+              <Route path="compare" element={<ComparePage />} />
               <Route path="checkout" element={<CheckoutPage />} />
               <Route path="login" element={<AuthPage />} />
               <Route path="register" element={<AuthPage mode="register" />} />

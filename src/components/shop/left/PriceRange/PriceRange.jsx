@@ -3,11 +3,11 @@ import "react-range-slider-input/dist/style.css";
 
 const PriceRange = ({ priceRange, setPriceRange }) => (
   <fieldset className="mb-6">
-    <legend className="mb-3 font-semibold text-gray_900">Price range</legend>
+    <legend className="mb-3 text-sm font-semibold uppercase text-gray_900">Price range</legend>
     <RangeSlider min={0} max={2000} step={10} value={priceRange} onInput={setPriceRange} />
     <div className="mt-2 flex justify-between text-sm text-gray_600">
-      <span>Min: ${priceRange[0]}</span>
-      <span>Max: ${priceRange[1]}</span>
+      <span>${priceRange[0]}</span>
+      <span>${priceRange[1]}</span>
     </div>
     <div className="mt-3 flex flex-wrap gap-2">
       {[

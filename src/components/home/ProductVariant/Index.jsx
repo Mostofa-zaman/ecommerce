@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import Container from "../../commonComponent/Container";
 import Product from "../../commonComponent/Product";
 import { useCategory, useProduct } from "../../../hooks/useCategory";
+import { imagesProvider } from "../../../helpers/imgProvider";
 
 const ProductVariant = () => {
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -16,20 +17,24 @@ const ProductVariant = () => {
   return (
     <section className="py-10">
       <Container className="px-4">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary_600">Handpicked for you</p>
-            <h2 className="heading2 mt-1 text-gray_900">Featured products</h2>
+        <div className="grid items-start gap-6 xl:grid-cols-[312px_minmax(0,1fr)]">
+          <Link to="/shop?category=laptops" aria-label="Shop computer and accessories deals" className="order-2 block overflow-hidden rounded border border-primary_100 xl:order-1">
+            <img src={imagesProvider.ProductVariant} alt="Computer and accessories, 32% discount promotion" loading="lazy" className="h-auto w-full" />
+          </Link>
+          <div className="order-1 min-w-0 xl:order-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="heading3 text-gray_900">Featured Products</h2>
+              <Link to="/shop" className="text-sm font-medium text-primary_500">Browse All Product <span aria-hidden="true">→</span></Link>
+            </div>
+            <div className="mb-4 flex gap-5 overflow-x-auto border-b border-gray_100 pb-2">
+              <button type="button" onClick={() => setSelectedCategory("")} aria-pressed={!selectedCategory} className={`shrink-0 border-b-2 pb-2 text-sm ${!selectedCategory ? "border-primary_500 font-semibold text-gray_900" : "border-transparent text-gray_600"}`}>All Product</button>
+              {(categoryData?.data || []).slice(0, 4).map((category) => (
+                <button key={category} type="button" onClick={() => setSelectedCategory(category)} aria-pressed={selectedCategory === category} className={`shrink-0 border-b-2 pb-2 text-sm capitalize ${selectedCategory === category ? "border-primary_500 font-semibold text-gray_900" : "border-transparent text-gray_600"}`}>{category.replaceAll("-", " ")}</button>
+              ))}
+            </div>
+            <Product productInfo={{ products: filteredProducts }} isLoading={isPending} isError={error} />
           </div>
-          <Link to="/shop" className="text-sm font-semibold text-primary_700 underline">Browse all products</Link>
         </div>
-        <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
-          <button type="button" onClick={() => setSelectedCategory("")} aria-pressed={!selectedCategory} className={`shrink-0 rounded-full px-4 py-2 text-sm ${!selectedCategory ? "bg-secondary_700 text-white" : "bg-gray_50 text-gray_700"}`}>Featured</button>
-          {(categoryData?.data || []).slice(0, 8).map((category) => (
-            <button key={category} type="button" onClick={() => setSelectedCategory(category)} aria-pressed={selectedCategory === category} className={`shrink-0 rounded-full px-4 py-2 text-sm capitalize ${selectedCategory === category ? "bg-secondary_700 text-white" : "bg-gray_50 text-gray_700"}`}>{category.replaceAll("-", " ")}</button>
-          ))}
-        </div>
-        <Product productInfo={{ products: filteredProducts }} isLoading={isPending} isError={error} />
       </Container>
     </section>
   );

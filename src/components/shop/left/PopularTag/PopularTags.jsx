@@ -21,7 +21,7 @@ const PopularTags = ({ onSelect = () => {} }) => {
 
   return (
     <div className="pt-10 pb-6">
-      <h2 className="pb-4 font-semibold">POPULAR TAGS</h2>
+      <h2 className="pb-4 text-sm font-semibold uppercase text-gray_900">Popular tag</h2>
 
       <ul className="flex flex-wrap gap-3">
         {popularTags.map((tag) => {
@@ -37,8 +37,8 @@ const PopularTags = ({ onSelect = () => {} }) => {
                 className={`px-4 py-2 rounded-sm border text-sm transition-all duration-200
                 ${
                   isActive
-                    ? "bg-black text-white border-black"
-                    : "bg-white text-gray-600 border-gray-200 hover:bg-black hover:text-white"
+                    ? "bg-primary_50 text-primary_600 border-primary_500"
+                    : "bg-white text-gray_600 border-gray_200 hover:border-primary_500 hover:text-primary_600"
                 }`}
               >
                 {tag.name}

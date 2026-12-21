@@ -14,6 +14,26 @@ body {
   font-family: var(--public_sans);
 }
 
+.clicon-shop-filters .range-slider {
+  height: 4px;
+  background: var(--gray_200);
+}
+
+.clicon-shop-filters .range-slider .range-slider__range {
+  background: var(--primary_500);
+}
+
+.clicon-shop-filters .range-slider .range-slider__thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--primary_500);
+  background: white;
+}
+
+.clicon-shop-filters .range-slider .range-slider__thumb:focus-visible {
+  box-shadow: 0 0 0 3px var(--primary_100);
+}
+
 button,
 input,
 select {

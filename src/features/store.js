@@ -18,6 +18,22 @@ const wishlistSlice = createSlice({
   },
 })
 
+const compareSlice = createSlice({
+  name: 'compare',
+  initialState: { items: [] },
+  reducers: {
+    toggleCompareItem: (state, action) => {
+      const exists = state.items.some((item) => item.id === action.payload.id)
+      state.items = exists
+        ? state.items.filter((item) => item.id !== action.payload.id)
+        : [...state.items, action.payload]
+    },
+    removeCompareItem: (state, action) => {
+      state.items = state.items.filter((item) => item.id !== action.payload)
+    },
+  },
+})
+
 const readPersistedState = () => {
   try {
     const saved = localStorage.getItem('cilicon-store')
@@ -40,6 +56,9 @@ const readPersistedState = () => {
       wishlistStore: {
         items: Array.isArray(stored.wishlistStore?.items) ? stored.wishlistStore.items : [],
       },
+      compareStore: {
+        items: Array.isArray(stored.compareStore?.items) ? stored.compareStore.items : [],
+      },
     }
   } catch (error) {
     console.error('Unable to restore saved shopping data.', error)
@@ -48,19 +67,21 @@ const readPersistedState = () => {
 }
 
 export const { toggleWishlistItem, removeWishlistItem } = wishlistSlice.actions
+export const { toggleCompareItem, removeCompareItem } = compareSlice.actions
 
 export const store = configureStore({
   reducer: {
     cartStore: cartReducer,
     wishlistStore: wishlistSlice.reducer,
+    compareStore: compareSlice.reducer,
   },
   preloadedState: readPersistedState(),
 })
 
 store.subscribe(() => {
   try {
-    const { cartStore, wishlistStore } = store.getState()
-    localStorage.setItem('cilicon-store', JSON.stringify({ cartStore, wishlistStore }))
+    const { cartStore, wishlistStore, compareStore } = store.getState()
+    localStorage.setItem('cilicon-store', JSON.stringify({ cartStore, wishlistStore, compareStore }))
   } catch (error) {
     console.error('Unable to save shopping data on this device.', error)
   }
