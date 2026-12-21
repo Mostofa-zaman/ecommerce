@@ -9,7 +9,11 @@ import PopularTags from "../components/shop/left/PopularTag/PopularTags";
 import PriceRange from "../components/shop/left/PriceRange/PriceRange";
 import SearchTab from "../components/shop/right/SearchTab";
 import { imagesProvider } from "../helpers/imgProvider";
-import { useCategory, usegetproductbycategory, useProduct } from "../hooks/useCategory";
+import {
+  useCategory,
+  usegetproductbycategory,
+  useProduct,
+} from "../hooks/useCategory";
 import ErrorPage from "../components/commonComponent/error/Error";
 import ProductSkeleton from "../components/Skeletion/ProductSkeleton";
 
@@ -31,20 +35,25 @@ const Shop = () => {
     error: productError,
     data: productData,
   } = useProduct();
-  const {isPending:filterPending, error:filterError, data:filterData, refetch }=usegetproductbycategory(searchitemCategory)
+  const {
+    isPending: filterPending,
+    error: filterError,
+    data: filterData,
+    refetch,
+  } = usegetproductbycategory(searchitemCategory);
 
-   const handleCategory = ( item)=>{
-    setSearchitemCategory(item)
-  }
-
-
+  const handleCategory = (item) => {
+    setSearchitemCategory(item);
+  };
 
   if (categoryListPending || productPending) {
     return <ProductSkeleton />;
   }
 
   if (categoryListError) {
-    return <ErrorPage  massage={categoryListError.massage} onRefetch={refetch}/>;
+    return (
+      <ErrorPage massage={categoryListError.massage} onRefetch={refetch} />
+    );
   }
 
   // all products
@@ -67,9 +76,6 @@ const Shop = () => {
       if (!search) return true;
       return item.title.toLowerCase().includes(search.toLowerCase());
     });
-  // console.log(category);
-  // console.log(filterData);
-
 
   return (
     <div>
