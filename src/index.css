@@ -396,3 +396,83 @@
 [data-testid="virtuoso-scroller"]::-webkit-scrollbar-thumb:hover {
   background: red;
 }
+
+
+
+/* Banner Slider */
+
+.banner-slider {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.banner-slider .slick-list,
+.banner-slider .slick-track {
+  height: 100%;
+}
+
+.banner-slider .slick-slide > div {
+  height: 100%;
+}
+
+.banner-slider .slick-slide img {
+  display: block;
+}
+
+.banner-image {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.banner-image-large {
+  height: 100%;
+  min-height: 280px;
+}
+
+.banner-image-small {
+  height: 100%;
+  min-height: 150px;
+}
+
+/* Slider dots */
+.banner-slider .slick-dots {
+  bottom: 12px;
+  z-index: 2;
+}
+
+.banner-slider .slick-dots li button:before {
+  color: white;
+  opacity: 0.7;
+  font-size: 9px;
+}
+
+.banner-slider .slick-dots li.slick-active button:before {
+  color: white;
+  opacity: 1;
+}
+
+/* Slider arrows */
+.banner-slider .slick-prev {
+  left: 12px;
+  z-index: 3;
+}
+
+.banner-slider .slick-next {
+  right: 12px;
+  z-index: 3;
+}
+
+.banner-slider .slick-prev:before,
+.banner-slider .slick-next:before {
+  color: white;
+  font-size: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-slider .slick-track {
+    transition: none !important;
+  }
+}
