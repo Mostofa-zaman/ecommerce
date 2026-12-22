@@ -12,7 +12,7 @@ import SearchTab from "../components/shop/right/SearchTab";
 import { useCategory, useProduct } from "../hooks/useCategory";
 import { imagesProvider } from "../helpers/imgProvider";
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 16;
 const EMPTY_PRODUCTS = [];
 
 const Shop = () => {
