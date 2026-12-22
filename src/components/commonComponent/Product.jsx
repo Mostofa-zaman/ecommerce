@@ -10,7 +10,7 @@ import { toggleCompareItem } from "../../features/store";
 
 const formatPrice = (price) => `$${Number(price).toFixed(2)}`;
 
-const Product = ({ productInfo, isLoading, isError }) => {
+const Product = ({ productInfo, isLoading, isError, gridClassName = "" }) => {
   const dispatch = useDispatch();
   const wishlist = useSelector((state) => state.wishlistStore.items);
   const compared = useSelector((state) => state.compareStore.items);
@@ -67,7 +67,7 @@ const Product = ({ productInfo, isLoading, isError }) => {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 ${gridClassName}`}>
         {Array.from({ length: 8 }, (_, index) => (
           <ProductSkeleton key={index} />
         ))}
@@ -93,7 +93,7 @@ const Product = ({ productInfo, isLoading, isError }) => {
   }
 
   return (
-    <div ref={gridRef} className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+    <div ref={gridRef} className={`grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4 ${gridClassName}`}>
       {products.map((product) => {
         const isWishlisted = wishlist.some((item) => item.id === product.id);
         const isCompared = compared.some((item) => item.id === product.id);
