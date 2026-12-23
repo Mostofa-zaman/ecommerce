@@ -6,6 +6,7 @@ import LeftBannerSlider from "./sliders/LeftBannerSlider";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import BottomBannerSlider from "./sliders/BottomBannerSlider";
+import TopBannerSlider from "./sliders/TopBannerSlider";
 
 const Index = () => {
   const heroRef = useRef(null);
@@ -56,14 +57,14 @@ const Index = () => {
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
             <div
               data-gsap-hero
-              className="h-full min-h-[180px] overflow-hidden rounded-[6px] bg-black"
+              className="h-full min-h-[180px] overflow-hidden rounded-[6px] "
             >
-              <BottomBannerSlider />
+              <TopBannerSlider/>
             </div>
 
             <div
               data-gsap-hero
-              className="h-full min-h-[180px] overflow-hidden rounded-[6px] bg-black"
+              className="h-full min-h-[180px] overflow-hidden rounded-[6px] "
             >
               <BottomBannerSlider />
             </div>

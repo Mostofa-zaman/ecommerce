@@ -2,11 +2,10 @@ import { useRef } from "react";
 import { Link } from "react-router";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
 
 import { imagesProvider } from "../../../../helpers/imgProvider";
 
@@ -14,7 +13,11 @@ const BottomBannerSlider = () => {
   const progressCircle = useRef(null);
   const progressContent = useRef(null);
 
-  const images = [imagesProvider.BannerThree];
+  const images = [
+    imagesProvider.BannerThree,
+    imagesProvider.BannerTwo,
+    imagesProvider.BannerThree,
+  ];
 
   const onAutoplayTimeLeft = (swiper, time, progress) => {
     if (progressCircle.current && progressContent.current) {
@@ -24,7 +27,7 @@ const BottomBannerSlider = () => {
   };
 
   return (
-    <div className="bottom-banner-slider h-full">
+    <div className="bottom-banner-slider cube-banner-slider h-full">
       <Swiper
         spaceBetween={30}
         centeredSlides={true}
@@ -35,8 +38,8 @@ const BottomBannerSlider = () => {
         pagination={{
           clickable: true,
         }}
-        navigation={true}
-        modules={[Autoplay, Pagination, Navigation]}
+        navigation={false}
+        modules={[Autoplay, Pagination]}
         onAutoplayTimeLeft={onAutoplayTimeLeft}
         className="bottomSwiper"
       >
