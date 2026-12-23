@@ -1,12 +1,11 @@
-
 import { useEffect, useRef } from "react";
 import Container from "../../commonComponent/Container";
 
 import LeftBannerSlider from "./sliders/LeftBannerSlider";
 
-
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import BottomBannerSlider from "./sliders/BottomBannerSlider";
 
 const Index = () => {
   const heroRef = useRef(null);
@@ -48,25 +47,27 @@ const Index = () => {
     <section ref={heroRef} className="py-5 sm:py-6">
       <Container className="px-4">
         <div className="grid items-stretch gap-4 lg:grid-cols-[2.06fr_1fr]">
-
           {/* Left Slider */}
           <div data-gsap-hero className="min-w-0">
             <LeftBannerSlider />
           </div>
 
           {/* Right Sliders */}
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-
-            <div data-gsap-hero>
-             <h1>hbdusj</h1>
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
+            <div
+              data-gsap-hero
+              className="h-full min-h-[180px] overflow-hidden rounded-[6px] bg-black"
+            >
+              <BottomBannerSlider />
             </div>
 
-            <div data-gsap-hero>
-             <h2>jsduw</h2>
+            <div
+              data-gsap-hero
+              className="h-full min-h-[180px] overflow-hidden rounded-[6px] bg-black"
+            >
+              <BottomBannerSlider />
             </div>
-
           </div>
-
         </div>
       </Container>
     </section>

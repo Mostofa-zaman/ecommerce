@@ -1,0 +1,69 @@
+import { useRef } from "react";
+import { Link } from "react-router";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+
+import { imagesProvider } from "../../../../helpers/imgProvider";
+
+const BottomBannerSlider = () => {
+  const progressCircle = useRef(null);
+  const progressContent = useRef(null);
+
+  const images = [imagesProvider.BannerThree];
+
+  const onAutoplayTimeLeft = (swiper, time, progress) => {
+    if (progressCircle.current && progressContent.current) {
+      progressCircle.current.style.setProperty("--progress", 1 - progress);
+      progressContent.current.textContent = `${Math.ceil(time / 1000)}s`;
+    }
+  };
+
+  return (
+    <div className="bottom-banner-slider h-full">
+      <Swiper
+        spaceBetween={30}
+        centeredSlides={true}
+        autoplay={{
+          delay: 2500,
+          disableOnInteraction: false,
+        }}
+        pagination={{
+          clickable: true,
+        }}
+        navigation={true}
+        modules={[Autoplay, Pagination, Navigation]}
+        onAutoplayTimeLeft={onAutoplayTimeLeft}
+        className="bottomSwiper"
+      >
+        {images.map((image, index) => (
+          <SwiperSlide key={index}>
+            <Link
+              to="/shop?category=mobile-accessories"
+              className="block h-full w-full"
+            >
+              <img
+                src={image}
+                alt={`Mobile accessories banner ${index + 1}`}
+                className="bottom-banner-image"
+              />
+            </Link>
+          </SwiperSlide>
+        ))}
+
+        <div className="autoplay-progress" slot="container-end">
+          <svg viewBox="0 0 48 48" ref={progressCircle}>
+            <circle cx="24" cy="24" r="20"></circle>
+          </svg>
+          <span ref={progressContent}></span>
+        </div>
+      </Swiper>
+    </div>
+  );
+};
+
+export default BottomBannerSlider;
