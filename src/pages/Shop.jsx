@@ -256,12 +256,12 @@ const Shop = () => {
                 productInfo={{ products: visibleProducts }}
                 isLoading={productsPending}
                 isError={productsError}
-                gridClassName="flex-1 content-between"
+                gridClassName="content-start items-start"
               />
               {!productsPending && filteredProducts.length > 0 && (
                 <nav
                   aria-label="Product pages"
-                  className="mt-auto flex flex-wrap items-center justify-center gap-2 pt-7"
+                  className="mt-8 flex flex-wrap items-center justify-center gap-2"
                 >
                   <button
                     type="button"
