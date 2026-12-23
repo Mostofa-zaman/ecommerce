@@ -2,12 +2,12 @@ import { useRef } from "react";
 import { Link } from "react-router";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation, EffectCube } from "swiper/modules";
+import { Autoplay, Pagination,  EffectCube } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/effect-cube";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
+
 
 import { imagesProvider } from "../../../../helpers/imgProvider";
 
@@ -15,7 +15,7 @@ const TopBannerSlider = () => {
   const progressCircle = useRef(null);
   const progressContent = useRef(null);
 
-  const images = [imagesProvider.BannerThree];
+  const images = [imagesProvider.BannerThree,imagesProvider.BannerTwo,imagesProvider.BannerThree];
 
   const onAutoplayTimeLeft = (swiper, time, progress) => {
     if (progressCircle.current && progressContent.current) {
@@ -25,7 +25,7 @@ const TopBannerSlider = () => {
   };
 
   return (
-    <div className="bottom-banner-slider h-full">
+    <div className="top-banner-slider cube-top-banner-slider h-full">
       <Swiper
         effect="cube"
         grabCursor={true}
@@ -37,16 +37,16 @@ const TopBannerSlider = () => {
         }}
         centeredSlides={true}
         autoplay={{
-          delay: 2500,
+          delay: 3000,
           disableOnInteraction: false,
         }}
         pagination={{
           clickable: true,
         }}
         navigation={true}
-        modules={[EffectCube, Autoplay, Pagination, Navigation]}
+        modules={[EffectCube, Autoplay, Pagination]}
         onAutoplayTimeLeft={onAutoplayTimeLeft}
-        className="bottomSwiper"
+        className="topSwiper"
       >
         {images.map((image, index) => (
           <SwiperSlide key={index}>
@@ -57,7 +57,7 @@ const TopBannerSlider = () => {
               <img
                 src={image}
                 alt={`Mobile accessories banner ${index + 1}`}
-                className="bottom-banner-image"
+                className="top-banner-image"
               />
             </Link>
           </SwiperSlide>
