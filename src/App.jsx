@@ -10,6 +10,7 @@ import Layout from "./components/commonComponent/Layout";
 import Shop from "./pages/Shop";
 import ProductsDetailsPge from "./components/productsDetails/Index";
 import AddToCart from "./pages/AddToCart";
+import Faq from "./pages/Faq";
 import {
   AccountPage,
   AuthPage,
@@ -41,6 +42,7 @@ function App() {
               <Route path="forgot-password" element={<AuthPage mode="forgot" />} />
               <Route path="account" element={<AccountPage />} />
               <Route path="track-order" element={<TrackOrderPage />} />
+              <Route path="info/faq" element={<Faq />} />
               <Route path="info/:slug" element={<InformationPage />} />
               <Route path="*" element={<main className="mx-auto max-w-3xl px-4 py-20 text-center"><h1 className="heading2">Page not found</h1><p className="mt-3 text-gray_600">The page you’re looking for doesn’t exist.</p><a href="/" className="mt-5 inline-block text-primary_700 underline">Return home</a></main>} />
             </Route>

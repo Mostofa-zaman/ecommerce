@@ -325,11 +325,7 @@
     justify-content: center;
 }
 
-.autoplay-progress svg {
-    transform: rotate(-90deg);
-    width: 100%;
-    height: 100%;
-}
+
 
 .autoplay-progress circle {
     fill: none;
@@ -347,17 +343,7 @@
    
 }
 /*     navigation  */
-.swiper-button-next,
-.swiper-button-prev {
-  color: var(--secondary_700) !important;
-  --swiper-navigation-size: 35px; 
-   background-color: var(--warning_500);
-   border-radius: 50%;
-   width: 50px !important;
-   height: 50px !important;
-    position: relative;
-   
-}
+
 
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
@@ -374,7 +360,7 @@
 }
 .myswiper .swiper-button-prev{
    position: absolute;
-      width: 50px !important;
+    width: 50px !important;
 }
 
 /* custom scrollbar css */
